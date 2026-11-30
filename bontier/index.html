@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terroir à Bontier</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sauces et pestos Terroir à Bontier : sauce tomate, sauce poivron, pesto rosso, pesto aux noix variées et pesto original. Paiement à la livraison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Instrument+Sans:wght@400;500;600;700&family=Marcellus&display=swap">
+<style>
+/* Layout: one fixed WebGL stage under the header; sections scroll past it and drive the jars (hero → pinned flavour story → lineup → shop). */
+:root{
+  --paper:#F8F1E3;      /* label cream */
+  --paper2:#EFE3CC;     /* deeper cream band */
+  --ink:#2B1A12;        /* roasted brown text */
+  --ink2:#6A5244;       /* secondary text */
+  --red:#B22222;        /* Bontier red (logo) */
+  --red-d:#8E1712;
+  --green:#4E6B1C;      /* basil green (pesto strip) */
+  --gold:#B8913F;       /* lid gold */
+  --line:#E2D3B8;
+  --cream-on-dark:#F8F1E3;
+  --f-display:"Marcellus","Trajan Pro","Cinzel",Georgia,serif;
+  --f-script:"Cormorant Garamond","Cormorant",Georgia,serif;
+  --f-text:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gut:max(16px, env(safe-area-inset-left, 0px));
+  --gutr:max(16px, env(safe-area-inset-right, 0px));
+  --hdr:64px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--f-text);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{padding-left:var(--gut);padding-right:var(--gutr);max-width:1240px;margin:0 auto}
+.eyebrow{font:600 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.01em}
+.script{font-family:var(--f-script);font-style:italic;font-weight:500}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:41;background:var(--paper)}
+.bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:40;background:var(--paper);border-bottom:1px solid var(--line);transition:transform .35s ease}
+.bar .in{height:var(--hdr);display:flex;align-items:center;gap:20px;padding-left:var(--gut);padding-right:var(--gutr);max-width:1240px;margin:0 auto}
+.bar .logo{display:flex;align-items:center;min-height:44px}
+.bar .logo img{height:38px;width:auto}
+.bar .links{display:flex;gap:4px;margin-left:auto}
+.bar .links a{text-decoration:none;font-weight:500;font-size:15px;padding:10px 14px;border-radius:999px}
+.bar .links a:hover{background:var(--paper2)}
+.cartbtn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:600;cursor:pointer}
+.cartbtn svg{width:20px;height:20px}
+.cartbtn .n{min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px;font-variant-numeric:tabular-nums}
+.cartbtn.bump{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.08)}}
+@media (max-width:760px){.bar .links{display:none}.cartbtn{margin-left:auto}.bar .logo img{height:32px}.cartbtn .lbl{display:none}.cartbtn{padding:0 12px}}
+
+/* 3D stage */
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:0;transition:opacity .8s ease}
+#gl.on{opacity:1}
+
+/* hero */
+.hero{position:relative;min-height:100svh;padding-top:calc(var(--hdr) + env(safe-area-inset-top,0px));overflow:hidden;display:flex;align-items:center;touch-action:pan-y}
+.hero .sun{position:absolute;left:71%;top:53%;width:min(62vh,46vw);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:#F1DCC3;z-index:0}
+.hero .sun::after{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px solid #E5C9A6}
+.hero .in{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding-block:48px}
+.hero .copy{max-width:560px;display:grid;gap:22px;align-content:center}
+.hero .eyebrow{color:var(--red)}
+.hero h1{font-size:clamp(46px,7.2vw,104px);line-height:.95;color:var(--red-d)}
+.hero h1 em{display:block;font:italic 500 .5em/1.1 var(--f-script);color:var(--green);letter-spacing:0;margin-top:.25em}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink2);max-width:46ch;margin:0}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-size:16px}
+.btn.primary{background:var(--red);color:#fff}
+.btn.primary:hover{background:var(--red-d)}
+.btn.ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:6px 0 0;padding:0;list-style:none;font-size:14px;color:var(--ink2)}
+.facts b{display:block;font:400 26px/1.1 var(--f-display);color:var(--ink)}
+.hint{position:absolute;right:var(--gutr);bottom:24px;z-index:1;font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.hint svg{width:18px;height:18px}
+.scrollcue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:1;width:26px;height:42px;border:1.5px solid var(--ink2);border-radius:14px}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:3px;height:8px;border-radius:2px;background:var(--ink2);transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{60%{transform:translate(-50%,12px);opacity:0}}
+@media (max-width:760px){
+  .hero{align-items:flex-start}
+  .hero .in{grid-template-columns:1fr;padding-block:28px 0}
+  .hero .sun{left:50%;top:auto;bottom:-4vh;width:min(86vw,46vh)}
+  .hero h1{font-size:clamp(42px,12.5vw,60px)}
+  .hero .copy{gap:16px}
+  .facts{display:none}
+  .ctas{flex-wrap:nowrap}.ctas .btn{padding:0 18px;font-size:15px;flex:1 1 auto}
+  .hint{display:none}
+  .scrollcue{display:none}
+  .hero{min-height:max(100svh,720px)}
+}
+
+/* story (pinned) */
+.story{position:relative;height:560vh;background:var(--red-d)}
+.story .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--cream-on-dark);background:var(--red-d)}
+.story .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.story .bigword{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 clamp(120px,24vw,360px)/1 var(--f-display);color:rgba(255,255,255,.07);white-space:nowrap;pointer-events:none;letter-spacing:.02em}
+.story .head{position:absolute;top:calc(var(--hdr) + env(safe-area-inset-top,0px) + 24px);left:0;right:0}
+.story .head .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.story .head .eyebrow{opacity:.85}
+.count{font:400 15px/1 var(--f-display);letter-spacing:.12em;font-variant-numeric:tabular-nums}
+.panels{position:absolute;inset:0;pointer-events:none}
+.panel{position:absolute;left:var(--gut);right:var(--gutr);top:50%;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.panel.on{opacity:1;visibility:visible;pointer-events:auto}
+.panel .card{max-width:470px;display:grid;gap:16px}
+.panel .kind{font:600 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.panel h2{font-size:clamp(40px,5.6vw,76px);line-height:.98}
+.panel .ing{font-size:clamp(22px,2.2vw,28px);line-height:1.2;opacity:.95}
+.panel p{margin:0;font-size:17px;max-width:44ch;opacity:.92}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.pairs li{border:1px solid rgba(248,241,227,.45);border-radius:999px;padding:6px 14px;font-size:14px}
+.buyrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:4px}
+.price{font:400 30px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.price small{font:500 14px var(--f-text);opacity:.8;margin-left:6px}
+.btn.cream{background:var(--cream-on-dark);color:var(--ink)}
+.btn.cream:hover{background:#fff}
+.dots{position:absolute;right:var(--gutr);top:50%;transform:translateY(-50%);display:grid;gap:4px;z-index:6;pointer-events:auto}
+.dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.dots button i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--cream-on-dark);transition:all .3s}
+.dots button.on i{background:var(--cream-on-dark);transform:scale(1.3)}
+.fallimg{display:none}
+@media (max-width:760px){
+  .panel{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:none}
+  .panel .card{gap:10px}
+  .panel h2{font-size:clamp(32px,10vw,44px)}
+  .panel .ing{font-size:20px}
+  .panel p{font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .pairs{display:none}
+  .price{font-size:26px}
+  .dots{top:calc(var(--hdr) + env(safe-area-inset-top,0px) + 64px);transform:none;right:calc(var(--gutr) - 8px)}
+  .dots button{height:34px}
+  .story .bigword{top:30%}
+}
+@media (max-width:760px) and (max-height:700px){.panel p{-webkit-line-clamp:2}}
+
+/* lineup */
+.lineup{position:relative;height:240vh;background:var(--paper2)}
+.lineup .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.lineup .head{position:absolute;left:0;right:0;top:calc(var(--hdr) + env(safe-area-inset-top,0px) + 6vh);text-align:center}
+.lineup .head h2{font-size:clamp(34px,5vw,64px);color:var(--red-d)}
+.lineup .head p{margin:10px auto 0;color:var(--ink2);max-width:52ch}
+.lineup .shelf{position:absolute;left:6%;right:6%;height:14px;border-radius:7px;background:#E2D0B0;box-shadow:0 10px 30px -12px rgba(80,50,20,.35)}
+.tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,0);text-align:center;opacity:0;transition:opacity .4s;white-space:nowrap}
+.tag b{display:block;font:400 17px/1.2 var(--f-display);color:var(--ink)}
+.tag span{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tags.on .tag{opacity:1}
+.fallrow{display:none}
+@media (max-width:760px){.tag b{font-size:14px}.tag span{font-size:12px}}
+
+/* shop */
+.shop{position:relative;z-index:6;background:var(--paper);padding-block:96px 72px}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sechead h2{font-size:clamp(34px,4.4vw,56px);color:var(--red-d)}
+.sechead p{margin:8px 0 0;color:var(--ink2);max-width:52ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--paper2);font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px 22px}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.pcard h3{font-size:17px}.pcard .ing{font-size:16px}.pcard .view{font-size:12px;padding:0 10px}.pcard .add{width:44px;height:44px}}
+.pcard{display:grid;gap:12px;min-width:0}
+.pcard .ph{position:relative;border-radius:22px;overflow:hidden;background:#F3EDEA;aspect-ratio:4/5}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .ph img{transform:scale(1.05) rotate(-1deg)}
+.pcard .add{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.45)}
+.pcard .add svg{width:22px;height:22px}
+.pcard .add:hover{background:var(--red)}
+.pcard .view{position:absolute;left:12px;top:12px;min-height:36px;padding:0 12px;border-radius:999px;background:rgba(248,241,227,.94);border:1px solid var(--line);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-decoration:none}
+.pcard .view svg{width:16px;height:16px}
+.pcard h3{font-size:21px;line-height:1.15}
+.pcard .meta{display:grid;gap:4px;margin-top:4px}
+.pcard .ing{color:var(--ink2);font-size:19px;line-height:1.2}
+.pcard .pr{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pcard[hidden]{display:none}
+
+/* craft */
+.craft{position:relative;z-index:6;background:var(--ink);color:var(--paper);padding-block:96px}
+.craft h2{font-size:clamp(34px,4.4vw,56px);max-width:16ch}
+.craft .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:56px}
+.craft .intro p{margin:0;color:#D9C9B4;max-width:50ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{border-top:1px solid #5A4335;padding-top:22px;display:grid;gap:10px;counter-increment:s}
+.steps li::before{content:"Étape " counter(s);font:600 12px/1 var(--f-text);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.steps h3{font-size:26px}
+.steps p{margin:0;color:#D9C9B4}
+.labelstrip{display:flex;gap:16px;margin-top:64px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.labelstrip img{height:180px;width:auto;flex:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));transition:transform .4s}
+.labelstrip img:hover{transform:translateY(-6px) rotate(-1.5deg)}
+@media (max-width:760px){.craft .intro{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.labelstrip img{height:140px}}
+
+/* delivery band */
+.cod{position:relative;z-index:6;background:var(--green);color:var(--paper);padding-block:56px}
+.cod .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cod .it{display:flex;gap:14px;align-items:flex-start}
+.cod svg{width:30px;height:30px;flex:none;margin-top:2px}
+.cod b{display:block;font:400 22px/1.2 var(--f-display);margin-bottom:4px}
+.cod p{margin:0;opacity:.9;font-size:15px}
+@media (max-width:760px){.cod .wrap{grid-template-columns:1fr}}
+
+footer{position:relative;z-index:6;background:var(--red-d);color:var(--paper);padding-block:56px calc(40px + env(safe-area-inset-bottom,0px))}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:72px;width:auto}
+footer p{margin:0;opacity:.85;font-size:14px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(30,15,8,.5);z-index:50;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.scrim.on{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:51;background:var(--paper);transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer.on{transform:none}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 14px 22px;border-bottom:1px solid var(--line)}
+.drawer .dh h2{font-size:26px}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.iconbtn:hover{background:var(--paper2)}
+.iconbtn svg{width:22px;height:22px}
+.drawer .db{flex:1;overflow-y:auto;padding:18px 22px;display:grid;gap:18px;align-content:start}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center}
+.line img{width:64px;height:80px;object-fit:cover;border-radius:12px;background:#F3EDEA}
+.line b{display:block;font:400 18px/1.2 var(--f-display)}
+.line small{color:var(--ink2);font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:18px;border-radius:50%}
+.qty button:hover{background:var(--paper2)}
+.qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums;font-weight:600}
+.empty{text-align:center;padding:40px 8px;color:var(--ink2);display:grid;gap:14px;justify-items:center}
+.empty b{font:400 22px var(--f-display);color:var(--ink)}
+.sum{display:grid;gap:6px;padding-top:14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-weight:700;font-size:18px}
+.sum small{color:var(--ink2)}
+form.co{display:grid;gap:14px}
+form.co h3{font-size:20px;margin-top:6px}
+.fld{display:grid;gap:6px}
+.fld label{font-weight:600;font-size:14px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 14px;font:16px var(--f-text);color:var(--ink)}
+.fld textarea{min-height:72px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.fld .err{color:var(--red);font-size:13px;min-height:0}
+.fld.bad input,.fld.bad select{border-color:var(--red)}
+.drawer .df{padding:14px 22px 18px;border-top:1px solid var(--line)}
+.drawer .df .btn{width:100%}
+.done{display:grid;gap:14px}
+.done b{font:400 24px var(--f-display)}
+.done pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 var(--f-text);margin:0}
+.done .btn{width:100%}
+.toast{position:fixed;left:50%;top:calc(var(--hdr) + env(safe-area-inset-top,0px) + 12px);transform:translate(-50%,-12px);z-index:60;background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* no-WebGL fallback */
+.nogl #gl{display:none}
+.nogl .fallimg{display:block;width:min(260px,40vw);border-radius:20px;margin-bottom:8px}
+.nogl .story{height:auto}.nogl .story .stick{position:relative;height:auto;padding-block:120px 60px}
+.nogl .panels{position:relative}.nogl .panel{position:relative;opacity:1;visibility:visible;transform:none;top:auto;bottom:auto;padding-block:30px}
+.nogl .dots,.nogl .story .bigword{display:none}
+.nogl .lineup{height:auto}.nogl .lineup .stick{position:relative;height:auto;padding-block:120px 60px}
+.nogl .lineup .head{position:relative;top:auto}
+.nogl .fallrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.nogl .fallrow img{width:150px;border-radius:16px}
+.nogl .shelf,.nogl .tags{display:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 4 0 0 0 15.5 2.8"/><path d="M21 12A9 4 0 0 0 5.5 9.2"/><path d="m16 15 2.5-.2.3-2.6M8 9l-2.5.2-.3 2.6"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h11v10H2zM13 9h4.5L21 12.5V16h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1.1-3.9A8 8 0 1 1 20 12z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+</svg>
+
+<header class="bar" id="bar">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="Terroir à Bontier, accueil"><img src="assets/logo-primary-red.svg" alt="Terroir à Bontier" width="78" height="38"></a>
+    <div class="links" role="navigation" aria-label="Sections">
+      <a href="#gamme">La gamme</a>
+      <a href="#boutique">Boutique</a>
+      <a href="#savoir">Savoir-faire</a>
+    </div>
+    <button class="cartbtn" id="cartbtn" type="button" aria-label="Ouvrir le panier"><svg aria-hidden="true"><use href="#i-bag"/></svg><span class="lbl">Panier</span><span class="n" id="cartn">0</span></button>
+  </div>
+</header>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<main id="top">
+  <section class="hero" id="hero" aria-label="Accueil">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="in wrap">
+      <div class="copy">
+        <span class="eyebrow">Sauces &amp; pestos · bocaux de 190 g</span>
+        <h1>L’art de faire bon <em>tomates, poivrons rôtis, basilic</em></h1>
+        <p class="lead">Cinq recettes en bocal, faites d’ingrédients que vous pouvez lire sur l’étiquette. Ouvrez, versez, servez.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#gamme">Découvrir la gamme</a>
+          <a class="btn ghost" href="#boutique">Commander</a>
+        </div>
+        <ul class="facts">
+          <li><b>5</b>recettes</li>
+          <li><b>190 g</b>par bocal</li>
+          <li><b>Livraison</b>paiement à la réception</li>
+        </ul>
+      </div>
+      <div aria-hidden="true"></div>
+    </div>
+    <div class="hint" aria-hidden="true"><svg><use href="#i-rotate"/></svg>Glissez pour tourner le bocal</div>
+    <div class="scrollcue" aria-hidden="true"></div>
+  </section>
+
+  <section class="story" id="gamme" aria-label="La gamme">
+    <div class="stick" id="storystick">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="bigword" id="bigword" aria-hidden="true">TOMATE</div>
+      <div class="head"><div class="wrap"><span class="eyebrow">La gamme</span><span class="count" id="count">01 / 05</span></div></div>
+      <div class="panels wrap" id="panels"></div>
+      <div class="dots" id="dots" role="group" aria-label="Choisir une recette"></div>
+    </div>
+  </section>
+
+  <section class="lineup" id="tous" aria-label="Toute la gamme">
+    <div class="stick">
+      <div class="head wrap">
+        <h2>Cinq recettes, un même soin</h2>
+        <p>Deux sauces, trois pestos. Même bocal, même étiquette, même couvercle doré.</p>
+        <div class="fallrow" id="fallrow"></div>
+      </div>
+      <div class="shelf" id="shelf" aria-hidden="true"></div>
+      <div class="tags" id="tags" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="shop" id="boutique" aria-label="Boutique">
+    <div class="wrap">
+      <div class="sechead">
+        <div>
+          <h2>Boutique</h2>
+          <p>Ajoutez vos bocaux, laissez votre adresse : vous payez au livreur.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Filtrer">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">Tout</button>
+          <button class="chip" type="button" data-f="sauce" aria-pressed="false">Sauces</button>
+          <button class="chip" type="button" data-f="pesto" aria-pressed="false">Pestos</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="craft" id="savoir" aria-label="Savoir-faire">
+    <div class="wrap">
+      <div class="intro">
+        <h2>Du marché au bocal</h2>
+        <p>Chaque recette tient en une ligne sur l’étiquette. Le reste, c’est le temps de cuisson et le soin du geste.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Choisir</h3><p>Tomates mûres, poivrons charnus, basilic frais, parmesan et fruits secs triés.</p></li>
+        <li><h3>Cuire doucement</h3><p>Les sauces mijotent, les poivrons rôtissent, les pestos sont mixés à froid pour garder le vert du basilic.</p></li>
+        <li><h3>Mettre en bocal</h3><p>Bocal en verre de 190 g, couvercle doré, étiquette scellée par la bande de couleur de la recette.</p></li>
+      </ol>
+      <div class="labelstrip" id="labelstrip" aria-label="Les étiquettes"></div>
+    </div>
+  </section>
+
+  <section class="cod" aria-label="Livraison">
+    <div class="wrap">
+      <div class="it"><svg aria-hidden="true"><use href="#i-cash"/></svg><div><b>Paiement à la livraison</b><p>Vous payez en espèces quand le livreur vous remet le colis.</p></div></div>
+      <div class="it"><svg aria-hidden="true"><use href="#i-truck"/></svg><div><b>Partout en Tunisie</b><p>Indiquez votre gouvernorat : les frais de livraison vous sont confirmés avant l’envoi.</p></div></div>
+      <div class="it"><svg aria-hidden="true"><use href="#i-chat"/></svg><div><b>Confirmation par WhatsApp</b><p>Votre commande part en message : nous vous répondons pour fixer le jour.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-cream-reverse.svg" alt="Terroir à Bontier" width="147" height="72">
+    <p>© 2026 Terroir à Bontier · L’art de faire bon</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true">
+  <div class="dh"><h2 id="dtitle">Votre panier</h2><button class="iconbtn" id="dclose" type="button" aria-label="Fermer le panier"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="db" id="dbody"></div>
+  <div class="df" id="dfoot"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+/* ---------- Shop settings: edit here ---------- */
+const SHOP = {
+  whatsapp: '',              // e.g. '21622123456' (country code + number). Empty = buyer picks the contact in WhatsApp.
+  currency: 'DT'
+};
+const P = [
+  {id:'tomate', sauce:{base:'#B3261A', dark:['#7E140C','#931B10'], chunk:['#CF3A22','#C42F1C','#E0532F'], light:['#EE7A4C','#F29262'], herb:['#3F5B1A','#56702A'], seedc:['#E9C48A'], seed:11},  kind:'sauce', name:'Sauce Tomate', word:'TOMATE', ing:'tomates, ail, herbes', price:9.5,
+   desc:'Des tomates mûres cuites doucement avec l’ail et les herbes. La base de la semaine : pâtes, pizza maison, shakshuka.',
+   pairs:['Pâtes','Pizza maison','Shakshuka'], strip:'#AB1811', bg:'#8E1712', bg2:'#6E100C'},
+  {id:'poivron', sauce:{base:'#C9461A', dark:['#93300C','#A8390F'], chunk:['#DF5B22','#E86A2C','#D24F1D'], light:['#F38C52','#F6A06A'], herb:['#4E6620'], seedc:['#F0D08C'], seed:23}, kind:'sauce', name:'Sauce Poivron', word:'POIVRON', ing:'poivrons rôtis, ail, huile d’olive', price:9.5,
+   desc:'Des poivrons rôtis jusqu’à la peau noircie, mixés avec l’ail et l’huile d’olive. Douce et fumée, parfaite sur du pain grillé.',
+   pairs:['Bruschetta','Grillades','Sandwichs'], strip:'#CC4100', bg:'#A23A0B', bg2:'#7C2B06'},
+  {id:'rosso', sauce:{base:'#962A13', dark:['#5C150A','#70200D'], chunk:['#B53C1C','#A8341A','#C24A22'], light:['#D9673A','#E58A5A'], herb:['#3B5418','#4A6420'], seedc:['#E4C28A','#F0D9A6'], seed:37},   kind:'pesto', name:'Pesto Rosso', word:'ROSSO', ing:'tomates séchées, parmesan, basilic', price:12.9,
+   desc:'Tomates séchées, parmesan et basilic. Un pesto intense qui relève une assiette de pâtes en deux minutes.',
+   pairs:['Pâtes','Apéritif','Wraps'], strip:'#AB2D16', bg:'#7A2414', bg2:'#5A190D'},
+  {id:'noix', sauce:{base:'#6E7F22', dark:['#46551A','#55661C'], chunk:['#86972E','#7C8E28','#94A23A'], light:['#C9B57E','#D8C597','#B89D62'], herb:['#3A4A12'], seedc:['#E6D7AE','#A47A45'], seed:53},    kind:'pesto', name:'Pesto aux noix variées', word:'NOIX', ing:'basilic, cajou, amandes, noix', price:13.9,
+   desc:'Le basilic rencontre trois fruits secs : cajou, amandes et noix. Plus rond, plus croquant, très généreux.',
+   pairs:['Gnocchi','Salades','Toasts'], strip:'#556716', bg:'#56491D', bg2:'#3E3413'},
+  {id:'original', sauce:{base:'#5C7A1C', dark:['#3A5212','#466016'], chunk:['#7A9A2C','#6E8E26','#88A636'], light:['#A6B54A','#B9C062'], herb:['#2F4410'], seedc:['#E5D9A6'], seed:71},kind:'pesto', name:'Pesto Original', word:'BASILIC', ing:'basilic, parmesan, huile d’olive', price:12.9,
+   desc:'Le classique : basilic frais, parmesan et huile d’olive. Vert vif, parfumé, sans détour.',
+   pairs:['Pâtes','Minestrone','Mozzarella'], strip:'#556D1F', bg:'#3B5217', bg2:'#2A3B10'}
+];
+const fmt = n => n.toFixed(3).replace('.', ',') + ' ' + SHOP.currency;
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Build static content ---------- */
+const panels = $('#panels'), dots = $('#dots');
+P.forEach((p,i) => {
+  panels.insertAdjacentHTML('beforeend', `
+  <article class="panel" data-i="${i}" aria-label="${esc(p.name)}">
+    <div class="card">
+      <img class="fallimg" src="assets/jar-${p.id}.webp" alt="Bocal ${esc(p.name)}" loading="lazy">
+      <span class="kind">${p.kind === 'sauce' ? 'Sauce' : 'Pesto'} · 190 g</span>
+      <h2>${esc(p.name)}</h2>
+      <span class="ing script">${esc(p.ing)}</span>
+      <p>${esc(p.desc)}</p>
+      <ul class="pairs" aria-label="Accords">${p.pairs.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="buyrow"><span class="price">${fmt(p.price)}</span><button class="btn cream" type="button" data-add="${p.id}">Ajouter au panier</button></div>
+    </div>
+  </article>`);
+  dots.insertAdjacentHTML('beforeend', `<button type="button" data-go="${i}" aria-label="${esc(p.name)}"><i></i></button>`);
+  $('#tags').insertAdjacentHTML('beforeend', `<div class="tag" data-i="${i}"><b>${esc(p.name)}</b><span>${fmt(p.price)}</span></div>`);
+  $('#fallrow').insertAdjacentHTML('beforeend', `<img src="assets/jar-${p.id}.webp" alt="Bocal ${esc(p.name)}" loading="lazy">`);
+  $('#grid').insertAdjacentHTML('beforeend', `
+  <article class="pcard" data-kind="${p.kind}">
+    <div class="ph">
+      <img src="assets/jar-${p.id}.webp" alt="Bocal ${esc(p.name)} de 190 g" loading="lazy" width="605" height="840">
+      <button class="view" type="button" data-go="${i}"><svg aria-hidden="true"><use href="#i-cube"/></svg>Voir en 3D</button>
+      <button class="add" type="button" data-add="${p.id}" aria-label="Ajouter ${esc(p.name)} au panier"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+    <div><h3>${esc(p.name)}</h3>
+    <div class="meta"><span class="ing script">${esc(p.ing)}</span><span class="pr">${fmt(p.price)}</span></div></div>
+  </article>`);
+  $('#labelstrip').insertAdjacentHTML('beforeend', `<img src="assets/label-${p.id}.webp" alt="Étiquette ${esc(p.name)}" loading="lazy" width="640" height="620">`);
+});
+
+/* chips filter */
+document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === c));
+  const f = c.dataset.f;
+  document.querySelectorAll('.pcard').forEach(card => card.hidden = !(f === 'all' || card.dataset.kind === f));
+}));
+
+/* ---------- Cart ---------- */
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('bontier.cart') || '{}') || {}; } catch(e){ return {}; } },
+  set(v){ try { localStorage.setItem('bontier.cart', JSON.stringify(v)); } catch(e){} }
+};
+let cart = store.get();
+let coState = 'cart'; // cart | done
+let lastMsg = '';
+const byId = id => P.find(p => p.id === id);
+const count = () => Object.values(cart).reduce((a,b) => a+b, 0);
+const total = () => Object.entries(cart).reduce((a,[id,q]) => a + (byId(id)?.price || 0)*q, 0);
+const toastEl = $('#toast'); let tt;
+function toast(t){ toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2200); }
+function add(id, n=1){
+  cart[id] = Math.max(0, (cart[id] || 0) + n); if (!cart[id]) delete cart[id];
+  store.set(cart); renderCart();
+  if (n > 0){ const b = $('#cartbtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); toast(byId(id).name + ' ajouté au panier'); }
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'); if (a){ add(a.dataset.add); return; }
+  const g = e.target.closest('[data-go]'); if (g){ goFlavor(+g.dataset.go); return; }
+  const q = e.target.closest('[data-q]'); if (q){ add(q.dataset.id, +q.dataset.q); }
+});
+const GOVS = ['Ariana','Béja','Ben Arous','Bizerte','Gabès','Gafsa','Jendouba','Kairouan','Kasserine','Kébili','Le Kef','Mahdia','La Manouba','Médenine','Monastir','Nabeul','Sfax','Sidi Bouzid','Siliana','Sousse','Tataouine','Tozeur','Tunis','Zaghouan'];
+const form = {name:'', phone:'', gov:'', addr:'', note:''};
+function renderCart(){
+  $('#cartn').textContent = count();
+  const body = $('#dbody'), foot = $('#dfoot');
+  if (coState === 'done'){
+    const url = 'https://wa.me/' + (SHOP.whatsapp || '') + '?text=' + encodeURIComponent(lastMsg);
+    body.innerHTML = `<div class="done"><b>Votre commande est prête</b><p>Envoyez ce message sur WhatsApp pour la confirmer. Vous paierez au livreur.</p><pre id="msg">${esc(lastMsg)}</pre>
+      <a class="btn primary" href="${url}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+      <button class="btn ghost" type="button" id="copymsg">Copier le message</button></div>`;
+    foot.innerHTML = `<button class="btn ghost" type="button" id="newo">Nouvelle commande</button>`;
+    $('#copymsg').onclick = () => { navigator.clipboard?.writeText(lastMsg).then(() => toast('Message copié'), () => selectMsg()).catch?.(()=>selectMsg()); if (!navigator.clipboard) selectMsg(); };
+    $('#newo').onclick = () => { cart = {}; store.set(cart); coState = 'cart'; renderCart(); };
+    return;
+  }
+  const ids = Object.keys(cart);
+  if (!ids.length){
+    body.innerHTML = `<div class="empty"><b>Votre panier est vide</b><span>Choisissez une sauce ou un pesto pour commencer.</span><a class="btn primary" href="#boutique" id="tobout">Voir la boutique</a></div>`;
+    foot.innerHTML = '';
+    $('#tobout').onclick = () => closeCart();
+    return;
+  }
+  body.innerHTML = ids.map(id => { const p = byId(id); return `
+    <div class="line"><img src="assets/jar-${id}.webp" alt=""><div><b>${esc(p.name)}</b><small>${fmt(p.price)} · 190 g</small></div>
+    <div class="qty"><button type="button" data-q="-1" data-id="${id}" aria-label="Retirer un ${esc(p.name)}">−</button><span>${cart[id]}</span><button type="button" data-q="1" data-id="${id}" aria-label="Ajouter un ${esc(p.name)}">+</button></div></div>`; }).join('') + `
+    <div class="sum"><div class="tot"><span>Sous-total</span><span>${fmt(total())}</span></div><small>Frais de livraison confirmés selon votre gouvernorat. Paiement à la livraison.</small></div>
+    <form class="co" id="co" novalidate>
+      <h3>Livraison</h3>
+      <div class="fld"><label for="f-name">Nom et prénom</label><input id="f-name" autocomplete="name" value="${esc(form.name)}"><span class="err"></span></div>
+      <div class="fld"><label for="f-phone">Téléphone</label><input id="f-phone" inputmode="tel" autocomplete="tel" placeholder="ex. 22 123 456" value="${esc(form.phone)}"><span class="err"></span></div>
+      <div class="fld"><label for="f-gov">Gouvernorat</label><select id="f-gov"><option value="">Choisir</option>${GOVS.map(g => `<option ${g===form.gov?'selected':''}>${g}</option>`).join('')}</select><span class="err"></span></div>
+      <div class="fld"><label for="f-addr">Adresse</label><input id="f-addr" autocomplete="street-address" placeholder="Rue, numéro, ville" value="${esc(form.addr)}"><span class="err"></span></div>
+      <div class="fld"><label for="f-note">Note pour le livreur (facultatif)</label><textarea id="f-note">${esc(form.note)}</textarea></div>
+    </form>`;
+  foot.innerHTML = `<button class="btn primary" type="submit" form="co">Commander · ${fmt(total())}</button>`;
+  const co = $('#co');
+  ['name','phone','gov','addr','note'].forEach(k => { const el = $('#f-' + k); el.addEventListener('input', () => { form[k] = el.value; el.closest('.fld').classList.remove('bad'); const er = el.closest('.fld').querySelector('.err'); if (er) er.textContent=''; }); });
+  co.addEventListener('submit', e => { e.preventDefault(); submit(); });
+}
+function selectMsg(){ const r = document.createRange(); r.selectNodeContents($('#msg')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Message sélectionné : copiez-le'); }
+function setErr(id, msg){ const f = $('#f-' + id).closest('.fld'); f.classList.toggle('bad', !!msg); f.querySelector('.err').textContent = msg || ''; return !msg; }
+function submit(){
+  const digits = form.phone.replace(/\D/g,'').replace(/^216/,'');
+  let ok = true, first = null;
+  const chk = (id, msg) => { if (!setErr(id, msg)){ ok = false; first = first || id; } };
+  chk('name', form.name.trim().length < 3 ? 'Indiquez votre nom et prénom.' : '');
+  chk('phone', digits.length !== 8 ? 'Le numéro doit avoir 8 chiffres, ex. 22 123 456.' : '');
+  chk('gov', !form.gov ? 'Choisissez votre gouvernorat.' : '');
+  chk('addr', form.addr.trim().length < 5 ? 'Indiquez votre adresse pour le livreur.' : '');
+  if (!ok){ $('#f-' + first).focus(); return; }
+  const lines = Object.entries(cart).map(([id,q]) => `• ${q} × ${byId(id).name} (190 g) — ${fmt(byId(id).price*q)}`);
+  lastMsg = `Bonjour Terroir à Bontier, je souhaite commander :\n${lines.join('\n')}\nSous-total : ${fmt(total())}\n\nNom : ${form.name.trim()}\nTél : ${digits.replace(/(\d{2})(\d{3})(\d{3})/,'$1 $2 $3')}\nGouvernorat : ${form.gov}\nAdresse : ${form.addr.trim()}` + (form.note.trim() ? `\nNote : ${form.note.trim()}` : '') + `\n\nPaiement à la livraison.`;
+  coState = 'done'; renderCart();
+}
+const drawer = $('#drawer'), scrim = $('#scrim'); let lastFocus;
+function openCart(){ lastFocus = document.activeElement; drawer.classList.add('on'); scrim.classList.add('on'); drawer.setAttribute('aria-hidden','false'); setTimeout(() => $('#dclose').focus(), 50); }
+function closeCart(){ drawer.classList.remove('on'); scrim.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); lastFocus?.focus?.(); }
+$('#cartbtn').onclick = openCart; $('#dclose').onclick = closeCart; scrim.onclick = closeCart;
+addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('on')) closeCart(); });
+renderCart();
+
+/* ---------- Layout metrics ---------- */
+const heroEl = $('#hero'), storyEl = $('#gamme'), lineEl = $('#tous'), stick = $('#storystick');
+let M = {};
+function measure(){
+  const top = el => el.getBoundingClientRect().top + scrollY;
+  M = { vh: innerHeight, vw: innerWidth, heroT: top(heroEl), heroH: heroEl.offsetHeight,
+        storyT: top(storyEl), storyH: storyEl.offsetHeight, lineT: top(lineEl), lineH: lineEl.offsetHeight };
+}
+measure(); addEventListener('load', measure);
+const STORY_SPAN = 4.6; // 4 spins + dwell on the last recipe
+function goFlavor(i){
+  const span = M.storyH - M.vh;
+  const y = M.storyT + (i / STORY_SPAN) * span + (i ? 0 : 2);
+  scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'});
+}
+
+/* ---------- Story UI state (works with or without WebGL) ---------- */
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const lerp = (a,b,t) => a + (b-a)*t;
+const sstep = (a,b,x) => { const t = clamp((x-a)/(b-a)); return t*t*(3-2*t); };
+const ease = t => t<.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2,3)/2;
+function hex2rgb(h){ const n = parseInt(h.slice(1),16); return [n>>16, n>>8&255, n&255]; }
+function mix(h1,h2,t){ const a = hex2rgb(h1), b = hex2rgb(h2); return `rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],t))).join(',')})`; }
+let curFlavor = -1;
+function storyState(sy){
+  const span = Math.max(1, M.storyH - M.vh);
+  const p = clamp((sy - M.storyT) / span) * STORY_SPAN;
+  const k = Math.min(Math.floor(p), 4), local = p - k;
+  const s = k < 4 ? sstep(.5, 1, local) : 0;
+  const flavor = Math.min(4, k + (s > .5 ? 1 : 0));
+  return {p, k, s, flavor};
+}
+function updateStoryUI(st){
+  const next = Math.min(4, st.k + 1);
+  stick.style.background = mix(P[st.k].bg, P[next].bg, st.s);
+  storyEl.style.background = P[st.flavor].bg;
+  if (st.flavor !== curFlavor){
+    curFlavor = st.flavor;
+    document.querySelectorAll('.panel').forEach(el => el.classList.toggle('on', +el.dataset.i === curFlavor));
+    dots.querySelectorAll('button').forEach((b,i) => { b.classList.toggle('on', i === curFlavor); b.setAttribute('aria-current', i === curFlavor ? 'true' : 'false'); });
+    $('#count').textContent = String(curFlavor+1).padStart(2,'0') + ' / 05';
+    $('#bigword').textContent = P[curFlavor].word;
+  }
+  // text slides while the jar turns
+  const off = st.k < 4 ? Math.sin(st.s * Math.PI) : 0;
+  document.querySelectorAll('.panel.on').forEach(el => { el.style.opacity = String(1 - off*0.9); });
+  $('#bigword').style.transform = `translate(calc(-50% + ${(st.s - .5) * -8 * (st.k<4)}vw), -50%)`;
+}
+
+/* ---------- WebGL ---------- */
+const canvas = $('#gl');
+let gl3 = null;
+try { if (window.THREE) gl3 = initGL(); } catch (err) { console.warn('WebGL off', err); gl3 = null; }
+if (!gl3) document.documentElement.classList.add('nogl');
+
+function initGL(){
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true, powerPreference:'high-performance'});
+  if (!renderer.getContext()) return null;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.LinearToneMapping;
+  renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 200);
+  const CAMY = 0, DIST = 16;
+  camera.position.set(0, CAMY, DIST); camera.lookAt(0, CAMY, 0);
+
+  // studio environment for reflections (glass + gold)
+  (function(){
+    const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30), new THREE.MeshBasicMaterial({color:0x2a1c14, side:THREE.BackSide})));
+    const panel = (w,h,c,i,pos,rot) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i), side:THREE.DoubleSide})); m.position.set(...pos); if (rot) m.rotation.set(...rot); env.add(m); };
+    panel(16,6,0xffffff,5,[0,12,0],[Math.PI/2,0,0]);
+    panel(3,14,0xfff1dc,6,[-11,2,4],[0,Math.PI/2,0]);
+    panel(2,14,0xffffff,4,[11,2,2],[0,-Math.PI/2,0]);
+    panel(14,4,0xffe6c4,1.6,[0,-2,12],[0,Math.PI,0]);
+    panel(8,10,0xf6d9b0,1.2,[0,2,-12],null);
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(env, 0.035).texture;
+    pm.dispose();
+  })();
+  const key = new THREE.DirectionalLight(0xfff3e2, .9); key.position.set(-5, 7, 8); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xffffff, 0.7); rim.position.set(6, 3, -4); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xfff6ea, 0x6b4a33, 0.25));
+
+  const loader = new THREE.TextureLoader();
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  let pending = 0;
+  const tex = (url, f) => { pending++; return loader.load(url, t => { t.encoding = THREE.sRGBEncoding; t.anisotropy = maxAniso; if (f) f(t); t.needsUpdate = true; if (--pending === 0) ready(); }, undefined, () => { if (--pending === 0) ready(); }); };
+  let isReady = false;
+  function ready(){ isReady = true; canvas.classList.add('on'); }
+
+  // shared geometry
+  const V = (x,y) => new THREE.Vector2(x,y);
+  const SEG = 128;
+  const even = (pts, step=.04) => { const out=[pts[0]]; for (let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i]; const n=Math.max(1, Math.ceil(a.distanceTo(b)/step)); for (let k=1;k<=n;k++) out.push(a.clone().lerp(b, k/n)); } return out; };
+  const glassGeo = new THREE.LatheGeometry([V(0,.0),V(.82,0),V(.95,.03),V(1,.13),V(1,2.2),V(.985,2.29),V(.95,2.36),V(.935,2.4),V(.935,2.5)], SEG);
+  const sauceGeo = new THREE.LatheGeometry(even([V(0,.07),V(.9,.07),V(.955,.13),V(.958,2.18),V(.93,2.3),V(.6,2.34),V(0,2.35)]), SEG);
+  const lidGeo = new THREE.LatheGeometry([V(.93,2.44),V(1.04,2.45),V(1.065,2.5),V(1.07,2.86),V(1.055,2.93),V(1.0,2.965),V(.9,2.975),V(0,2.98)], SEG);
+  const LH = 1.94, LY = .3, LR = 1.013, LTH = LH*(640/620)/LR;
+  const labelGeo = new THREE.CylinderGeometry(LR, LR, LH, SEG, 1, true, -LTH/2, LTH);
+  const SW = .27; // seal strip width (world units)
+  const neckGeo = new THREE.CylinderGeometry(LR+.002, LR+.002, 2.46-(LY+LH)+.02, 8, 1, true, -SW/2/LR, SW/LR);
+  const lidSideGeo = new THREE.CylinderGeometry(1.076, 1.076, .5, 8, 1, true, -SW/2/1.076, SW/1.076);
+  const lidTopGeo = new THREE.BoxGeometry(SW, .008, .72);
+  // knurled lid bump texture
+  const kn = document.createElement('canvas'); kn.width = 256; kn.height = 4;
+  const kx = kn.getContext('2d'); for (let x=0; x<256; x+=4){ kx.fillStyle = '#fff'; kx.fillRect(x,0,2,4); kx.fillStyle = '#000'; kx.fillRect(x+2,0,2,4); }
+  const knTex = new THREE.CanvasTexture(kn); knTex.wrapS = knTex.wrapT = THREE.RepeatWrapping; knTex.repeat.set(1.5,1);
+  // contact shadow
+  const sh = document.createElement('canvas'); sh.width = sh.height = 256;
+  const sx = sh.getContext('2d'); const gr = sx.createRadialGradient(128,128,10,128,128,128);
+  gr.addColorStop(0,'rgba(30,12,4,.55)'); gr.addColorStop(.45,'rgba(30,12,4,.22)'); gr.addColorStop(1,'rgba(30,12,4,0)');
+  sx.fillStyle = gr; sx.fillRect(0,0,256,256);
+  const shadowMat = new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh), transparent:true, depthWrite:false});
+  const shadowGeo = new THREE.PlaneGeometry(3.6, 3.6);
+
+  const glassMat = new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:0, roughness:.04, transparent:true, opacity:.1, envMapIntensity:1.2, clearcoat:1, clearcoatRoughness:.04, depthWrite:false, side:THREE.DoubleSide});
+  const lidMat = new THREE.MeshStandardMaterial({color:0xC9A456, metalness:1, roughness:.3, envMapIntensity:1.25, bumpMap:knTex, bumpScale:.0035});
+
+  // procedural sauce: base colour, chunks, seeds and herb flecks, drawn tileable
+  function sauceTexture(c){
+    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 512;
+    const x = cv.getContext('2d');
+    x.fillStyle = c.base; x.fillRect(0,0,512,512);
+    let seed = c.seed || 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const blob = (col, n, rMin, rMax, alpha) => { for (let i=0;i<n;i++){ const px = rnd()*512, py = rnd()*512, r = rMin + rnd()*(rMax-rMin), rx = r*(.7+rnd()*.8), ry = r*(.6+rnd()*.7), a = rnd()*Math.PI;
+      x.globalAlpha = alpha*(.5+rnd()*.5); x.fillStyle = col[Math.floor(rnd()*col.length)];
+      for (const dx of [-512,0,512]) for (const dy of [-512,0,512]){ x.beginPath(); x.ellipse(px+dx, py+dy, rx, ry, a, 0, Math.PI*2); x.fill(); } } };
+    blob(c.dark, 420, 8, 26, .35);
+    blob(c.chunk, 900, 4, 16, .5);
+    blob(c.light, 260, 2, 6, .55);
+    if (c.herb) blob(c.herb, 220, 1.2, 3.5, .85);
+    if (c.seedc) blob(c.seedc, 120, 1, 2.4, .8);
+    x.globalAlpha = 1;
+    // soften into a purée (tile 3x3 so the blur stays seamless)
+    const out = document.createElement('canvas'); out.width = out.height = 512;
+    const o = out.getContext('2d');
+    if ('filter' in o){ o.filter = 'blur(1.4px)'; for (const dx of [-512,0,512]) for (const dy of [-512,0,512]) o.drawImage(cv, dx, dy); o.filter = 'none'; }
+    else o.drawImage(cv, 0, 0);
+    const t = new THREE.CanvasTexture(out); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2.2); t.anisotropy = maxAniso;
+    return t;
+  }
+  const CENTER = 1.49; // jar mid-height
+  function makeJar(p){
+    const outer = new THREE.Group(), inner = new THREE.Group();
+    inner.position.y = -CENTER; outer.add(inner);
+    const sauceTex = sauceTexture(p.sauce);
+    const sauce = new THREE.Mesh(sauceGeo, new THREE.MeshStandardMaterial({map:sauceTex, roughness:.36, metalness:0, envMapIntensity:.7, bumpMap:sauceTex, bumpScale:.02}));
+    const label = new THREE.Mesh(labelGeo, new THREE.MeshStandardMaterial({map:tex(`assets/label-${p.id}.webp`), transparent:true, alphaTest:.45, roughness:.75, metalness:0, envMapIntensity:.3}));
+    label.position.y = LY + LH/2;
+    const stripMat = new THREE.MeshStandardMaterial({color:new THREE.Color(p.strip).convertSRGBToLinear(), roughness:.5, envMapIntensity:.6});
+    const neck = new THREE.Mesh(neckGeo, stripMat); neck.position.y = (LY+LH + 2.46)/2 - .005;
+    const lidSide = new THREE.Mesh(lidSideGeo, stripMat); lidSide.position.y = 2.69;
+    const lidTop = new THREE.Mesh(lidTopGeo, stripMat); lidTop.position.set(0, 2.982, 1.06 - .36);
+    const lid = new THREE.Mesh(lidGeo, lidMat);
+    const glass = new THREE.Mesh(glassGeo, glassMat);
+    const shadow = new THREE.Mesh(shadowGeo, shadowMat); shadow.rotation.x = -Math.PI/2; shadow.position.y = .002;
+    sauce.renderOrder = 1; label.renderOrder = 2; glass.renderOrder = 3; shadow.renderOrder = 0;
+    inner.add(shadow, sauce, label, neck, lid, lidSide, lidTop, glass);
+    outer.userData = {shadow};
+    scene.add(outer);
+    return outer;
+  }
+  const jars = P.map(makeJar);
+
+  // sizing helpers (place jar by screen position + height fraction)
+  let halfH = 1, halfW = 1, aspect = 1;
+  function resize(){
+    const w = innerWidth, h = innerHeight; aspect = w / h;
+    renderer.setSize(w, h, false); camera.aspect = aspect; camera.updateProjectionMatrix();
+    halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov/2)) * DIST; halfW = halfH * aspect;
+  }
+  resize();
+  const JAR_H = 2.98;
+  function place(j, nx, ny, hf){
+    const s = hf * 2 * halfH / JAR_H;
+    j.scale.setScalar(s);
+    j.position.set(nx * halfW, CAMY + ny * halfH, 0);
+  }
+
+  // interaction
+  let drag = 0, dragV = 0, dragging = false, lastX = 0, px = 0, py = 0, tpx = 0, tpy = 0;
+  heroEl.addEventListener('pointerdown', e => { if (e.target.closest('a,button')) return; dragging = true; lastX = e.clientX; dragV = 0; });
+  addEventListener('pointermove', e => {
+    tpx = (e.clientX / innerWidth) * 2 - 1; tpy = (e.clientY / innerHeight) * 2 - 1;
+    if (dragging){ const dx = e.clientX - lastX; lastX = e.clientX; dragV = dx * .012; drag += dragV; }
+  }, {passive:true});
+  addEventListener('pointerup', () => dragging = false);
+  addEventListener('pointercancel', () => dragging = false);
+
+  return {renderer, scene, camera, jars, place, resize, get aspect(){ return aspect; }, get ready(){ return isReady; },
+    input(){ return {drag, dragV, dragging, tpx, tpy}; }, decay(dt){ if (!dragging){ dragV *= Math.pow(.05, dt); drag += dragV; } } };
+}
+
+/* ---------- Frame loop: scroll choreography ---------- */
+let sy = scrollY, lastT = performance.now(), introT = reduce ? 1 : 0, vel = 0;
+let pxS = 0, pyS = 0;
+const tagsEl = $('#tags'), shelf = $('#shelf');
+function layoutFor(aspect){
+  const phone = aspect < .8;
+  return {
+    phone,
+    hero: phone ? {x:0, y:-.42, h:.36} : {x:.42, y:-.06, h:.62},
+    story: phone ? {x:0, y:.25, h:.4} : {x:.36, y:-.02, h:.66},
+    slots: phone
+      ? [{x:-.6,y:.0},{x:0,y:.0},{x:.6,y:.0},{x:-.32,y:-.5},{x:.32,y:-.5}].map(s => ({...s, h:Math.min(.16, .34*aspect)}))
+      : [-.64,-.32,0,.32,.64].map(x => ({x, y:-.2, h:Math.min(.36, .2*aspect)}))
+  };
+}
+function frame(now){
+  const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+  const target = scrollY;
+  const k = reduce ? 1 : 1 - Math.exp(-dt * 9);
+  const prev = sy; sy += (target - sy) * k;
+  vel = lerp(vel, (sy - prev) / Math.max(dt, .001), .1);
+  const st = storyState(sy);
+  updateStoryUI(st);
+
+  if (gl3){
+    const {jars, place} = gl3, L = layoutFor(gl3.aspect);
+    gl3.decay(dt);
+    const inp = gl3.input();
+    pxS = lerp(pxS, inp.tpx, 1 - Math.exp(-dt*3)); pyS = lerp(pyS, inp.tpy, 1 - Math.exp(-dt*3));
+    if (gl3.ready) introT = Math.min(1, introT + dt / 1.6);
+    const it = ease(introT);
+    const t = now / 1000;
+
+    // hero → story blend
+    const th = ease(clamp((sy - M.heroT) / Math.max(1, M.storyT - M.heroT)));
+    // lineup progress
+    const lineSpan = Math.max(1, M.lineH - M.vh);
+    const q = clamp((sy - M.lineT + M.vh*.35) / (lineSpan + M.vh*.35));
+    const exit = clamp((sy - (M.lineT + lineSpan)) / M.vh);
+    const lift = exit * 2.3; // jars leave with the section
+
+    const idle = reduce ? 0 : Math.sin(t*.7) * .18;
+    const storyAngle = st.p > 0 ? (st.k + st.s) * Math.PI * 2 : 0;
+    const heroAngle = inp.drag + idle + (1 - it) * -Math.PI * 1.6;
+    const angle = lerp(heroAngle, storyAngle + idle*.4, th);
+    const tiltZ = clamp(-vel / 9000, -.12, .12);
+
+    jars.forEach((j, i) => {
+      let x, y, h, rotY, vis;
+      const main = (i === st.flavor);
+      if (q <= 0){
+        vis = main;
+        const hp = L.hero, sp = L.story;
+        x = lerp(hp.x, sp.x, th); y = lerp(hp.y, sp.y, th) + (1 - it) * 1.2; h = lerp(hp.h, sp.h, th);
+        // during spins the jar swings out a little, like it's being turned in the hand
+        if (st.k < 4 && th >= 1){ const sw = Math.sin(st.s * Math.PI); h *= 1 - sw * .1; x += sw * (L.phone ? 0 : .04); }
+        rotY = angle;
+      } else {
+        vis = true;
+        const s = L.slots[i];
+        const sp = L.story;
+        const e = main ? ease(clamp(q * 1.4)) : ease(clamp(q * 1.6 - (Math.abs(i - st.flavor) * .12)));
+        const fromX = main ? sp.x : s.x, fromY = main ? sp.y : s.y - 1.4, fromH = main ? sp.h : s.h;
+        x = lerp(fromX, s.x, e); y = lerp(fromY, s.y, e) + lift; h = lerp(fromH, s.h, e);
+        rotY = main ? lerp(storyAngle, -.18 + (i-2)*.12, e) : lerp(-Math.PI*1.5, -.18 + (i-2)*.12, e);
+        rotY += idle*.3 + Math.sin(t*.9 + i) * .04;
+        if (!main && e <= 0) vis = false;
+      }
+      j.visible = vis && y < 3;
+      if (!j.visible) return;
+      place(j, x, y, h);
+      j.rotation.set(.14 + pyS*.06, rotY + pxS*.22, tiltZ);
+    });
+
+    // lineup tags + shelf follow the slots
+    const showTags = q > .85 && exit < .6;
+    tagsEl.classList.toggle('on', showTags);
+    const vh = M.vh, vw = M.vw;
+    tagsEl.querySelectorAll('.tag').forEach((tg, i) => {
+      const s = L.slots[i];
+      tg.style.left = ((s.x + 1) / 2 * 100) + '%';
+      tg.style.top = ((1 - (s.y - s.h) ) / 2 * 100 + 1.5) + '%';
+    });
+    const rowY = L.phone ? [L.slots[0], L.slots[3]] : [L.slots[0]];
+    shelf.style.top = ((1 - (rowY[rowY.length-1].y - rowY[rowY.length-1].h)) / 2 * 100) + '%';
+    shelf.style.opacity = String(clamp(q*2));
+
+    gl3.renderer.render(gl3.scene, gl3.camera);
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener('resize', () => { measure(); gl3 && gl3.resize(); });
+if (document.fonts) document.fonts.ready.then(measure);
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
